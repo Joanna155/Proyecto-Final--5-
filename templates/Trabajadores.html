@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal - Rancho Progreso</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style33.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="gestion-bar">
+        <div class="bar-left">
+            <h1 class="titulo-gestion"><i class="fas fa-users-cog"></i> Gestión de Personal</h1>
+        </div>
+        <div class="bar-right">
+            <a href="/dashboard" class="btn-back"><i class="fas fa-horse"></i> Panel de Caballos</a>
+            <a href="/" class="logout-icon" title="Cerrar Sesión"><i class="fas fa-sign-out-alt"></i></a>
+        </div>
+    </header>
+
+    <main class="content-area">
+        <div class="dashboard-grid">
+            
+            <section class="card card-registro">
+                <div class="card-header">Nuevo Colaborador</div>
+                <form action="/agregar_trabajador" method="POST" class="form-container">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" name="nombreT" required placeholder="Nombre y Apellido">
+                    </div>
+                    <div class="form-group">
+                        <label>Edad</label>
+                        <input type="number" name="edadT" required placeholder="Años">
+                    </div>
+                    <div class="form-group">
+                        <label>Género</label>
+                        <select name="generoT">
+                            <option value="Hombre">Hombre</option>
+                            <option value="Mujer">Mujer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Turno</label>
+                        <select name="turnoT">
+                            <option value="Matutino">Matutino</option>
+                            <option value="Vespertino">Vespertino</option>
+                            <option value="Nocturno">Nocturno</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Registro</label>
+                        <input type="date" name="registroT" required>
+                    </div>
+                    <button type="submit" class="btn-action">Registrar en DB</button>
+                </form>
+            </section>
+
+            <section class="card card-lista">
+                <div class="card-header d-flex-between">
+                    <span>Lista de Trabajadores</span>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="inputBusqueda" onkeyup="filtrarTrabajadores()" placeholder="Buscar por nombre...">
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="tablaTrabajadores">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Edad</th>
+                                <th>Turno</th>
+                                <th>Registro</th>
+                            
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for t in trabajadores %}
+                            <tr>
+                                <td class="txt-bold">{{ t[0] }}</td>
+                                <td>{{ t[1] }}</td>
+                                <td><span class="badge-turno">{{ t[3] }}</span></td>
+                                <td>{{ t[4] }}</td>
+                                <td class="txt-small">{{ t[5].strftime('%d/%m/%Y') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function filtrarTrabajadores() {
+            let input = document.getElementById("inputBusqueda");
+            let filter = input.value.toUpperCase();
+            let table = document.getElementById("tablaTrabajadores");
+            let tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+                let td = tr[i].getElementsByTagName("td")[0];
+                if (td) {
+                    let textValue = td.textContent || td.innerText;
+                    tr[i].style.display = textValue.toUpperCase().indexOf(filter) > -1 ? "" : "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

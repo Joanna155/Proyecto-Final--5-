@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Rancho Progreso</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='style3.css') }}">
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+</head>
+<body class="login-body">
+
+    <div class="login-box">
+        <div class="login-header">
+            <i class="fas fa-horse"></i> Rancho Progreso
+        </div>
+
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" name="usuario" id="user" placeholder="Ingresa tu usuario" required>
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" name="password" id="pass" placeholder="Ingresa tu contraseña" required>
+            </div>
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+       </form>
+        </div>
+    </div>
+
+    <script>
+        function validar() {
+            const usuario = document.getElementById('user').value;
+            const contra = document.getElementById('pass').value;
+
+            // Validación simple: Usuario 'admin' y contraseña '123'
+            if(usuario === "JoannaV" && contra === "123") {
+                window.location.href = "dashboard1.html"; // Nos manda a la otra página
+            } else {
+                alert("Usuario o contraseña incorrectos. Prueba con JoannaV / 123");
+            }
+        }
+    </script>
+</body>
+</html>

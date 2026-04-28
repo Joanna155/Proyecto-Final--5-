@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Control - Rancho Progreso</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style33.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="gestion-bar">
+        <div class="bar-left">
+            <i class="fas fa-bars" onclick="toggleMenu()"></i>
+            <h1 class="titulo-gestion">Gestión de Control de Equinos</h1>
+        </div>
+        <div class="bar-right">
+            <span>Bienvenida, Joanna</span>
+            <i class="fas fa-sign-out-alt" style="cursor:pointer; margin-left:15px" onclick="window.location.href='/salir'"></i>
+        </div>
+    </header>
+
+    <div class="layout-principal">
+        <nav class="sidebar" id="sidebar">
+            <div class="user-panel">
+                <div class="user-img"><i class="fas fa-user-circle"></i></div>
+                <div class="user-info">
+                    <p>Joanna V</p>
+                    <span><i class="fa fa-circle" style="color:#57ad57; font-size:10px"></i> Online</span>
+                </div>
+            </div>
+            <ul class="menu-list">
+                <li class="nav-link" onclick="mostrarSeccion('inicio', event)"><i class="fa fa-home"></i> Inicio</li>
+                <li class="nav-link active" onclick="mostrarSeccion('caballos', event)"><i class="fa fa-horse"></i> Mis Caballos</li>
+                <li class="nav-link" onclick="mostrarSeccion('vacunacion', event)"><i class="fa fa-syringe"></i> Vacunación</li>
+                <li class="nav-link" onclick="mostrarSeccion('eventos', event)"><i class="fa fa-calendar-check"></i> Eventos</li>
+                <li class="nav-link" onclick="mostrarSeccion('trabajadores', event)"><i class="fa fa-address-card"></i> Trabajadores</li>
+            </ul>
+        </nav>
+
+        <main class="content-area">
+            
+            <section id="inicio" class="seccion-contenido" style="display:none;">
+                <div class="card">
+                    <div class="card-header">Bienvenida al Sistema Sombra de Sauco</div>
+                    <div class="form-container">
+                        <h2>Hola, Joanna.</h2>
+                        <p>Selecciona una opción del menú para comenzar a gestionar el rancho de Progreso.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="caballos" class="seccion-contenido">
+                <div class="dashboard-grid">
+                    <section class="card card-registro">
+                        <div class="card-header">Nuevo Registro del Ejemplar</div>
+                        <form action="/agregar" method="POST" class="form-container">
+                            <div class="form-group">
+                                <label>Nombre</label>
+                                <input type="text" name="nombreH" required placeholder="Nombre del caballo">
+                            </div>
+                            <div class="form-group">
+                                <label>Edad</label>
+                                <input type="number" name="edadH" placeholder="Años">
+                            </div>
+                            <div class="form-group">
+                                <label>Raza</label>
+                                <input type="text" name="razaH" placeholder="Ej. Cuarto de Milla">
+                            </div>
+                            <div class="form-group">
+                                <label>Género</label>
+                                <select name="generoH">
+                                    <option value="Macho">Macho</option>
+                                    <option value="Hembra">Hembra</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Peso (kg)</label>
+                                <input type="number" step="0.01" name="pesoH" placeholder="Ej. 450.50">
+                            </div>
+                            <button type="submit" class="btn-action">Guardar en Base de Datos</button>
+                        </form>
+                    </section>
+
+                    <section class="card card-lista">
+                        <div class="card-header">Inventario Actualizado (SQL Server)</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Ejemplar</th>
+                                        <th>Edad</th>
+                                        <th>Género</th>
+                                        <th>Raza</th>
+                                        <th>Peso</th>
+                                        <th>Registro</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for caballo in Caballos %}
+                                    <tr>
+                                        <td>#{{ caballo[0] }}</td>
+                                        <td style="font-weight:bold;">{{ caballo[1] }}</td>
+                                        <td>{{ caballo[2] }}</td>
+                                        <td>{{ caballo[3] }}</td>
+                                        <td>{{ caballo[4] }}</td>
+                                        <td>{{ caballo[5] }} kg</td>
+                                        <td>{{ caballo[6].strftime('%d/%m/%Y') if caballo[6] }}</td>
+                                        <td>
+                                            <a href="{{ url_for('eliminar', id_caballo=caballo[0]) }}" class="btn-delete" onclick="return confirm('¿Eliminar este ejemplar?')">
+                                                <i class="fa fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="trabajadores" class="seccion-contenido" style="display:none;">
+                <div class="dashboard-grid">
+                    <section class="card card-registro">
+                        <div class="card-header">Registrar Nuevo Trabajador</div>
+                        <form action="/agregar_trabajador" method="POST" class="form-container">
+                            <div class="form-group">
+                                <label>Nombre Completo</label>
+                                <input type="text" name="nombreT" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Edad</label>
+                                <input type="number" name="edadT" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Género</label>
+                                <select name="generoT">
+                                    <option value="Hombre">Hombre</option>
+                                    <option value="Mujer">Mujer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Turno</label>
+                                <select name="turnoT">
+                                    <option>Matutino</option>
+                                    <option>Vespertino</option>
+                                    <option>Nocturno</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha de Registro</label>
+                                <input type="date" name="registroT" required>
+                            </div>
+                            <a href="{{ url_for('eliminar_trabajador', id_trabajador=empleado[0]) }}">Eliminar</a>
+
+                            <button type="submit" class="btn-action">Guardar Trabajador</button>
+                        </form>
+                    </section>
+
+                    <section class="card card-lista">
+                        <div class="card-header">Personal Activo</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Edad</th>
+                                        <th>Género</th>
+                                        <th>Turno</th>
+                                        <th>Registro</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for t in Trabajadores %}
+                                    <tr>
+                                        <td>#{{ t[0] }}</td>
+                                        <td style="font-weight:bold;">{{ t[1] }}</td>
+                                        <td>{{ t[2] }}</td>
+                                        <td>{{ t[3] }}</td>
+                                        <td><span class="badge-turno">{{ t[4] }}</span></td>
+                                        <td>{{ t[5] }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="vacunacion" class="seccion-contenido" style="display:none;">
+                <div class="card"><div class="card-header">Módulo en Mantenimiento</div></div>
+            </section>
+            <section id="eventos" class="seccion-contenido" style="display:none;">
+                <div class="card"><div class="card-header">Módulo en Mantenimiento</div></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function mostrarSeccion(idSeccion, e) {
+            const secciones = document.querySelectorAll('.seccion-contenido');
+            secciones.forEach(s => s.style.display = 'none');
+            document.getElementById(idSeccion).style.display = 'block';
+
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(l => l.classList.remove('active'));
+            if(e) e.currentTarget.classList.add('active');
+        }
+
+        function toggleMenu() { 
+            document.getElementById('sidebar').classList.toggle('collapsed'); 
+        }
+    </script>
+</body>
+</html>

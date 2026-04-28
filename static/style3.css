@@ -1,0 +1,71 @@
+/* GENERAL */
+* { margin: 10; padding: 10; box-sizing: border-box; font-family: sans-serif; }
+
+/* ESTILOS LOGIN */
+.login-body {
+    background: url('https://images.unsplash.com/photo-1534073737927-85f1df9605d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    width: 400px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.login-header {
+    background: #2c8dbc; /* Azul más oscuro */
+    color: white;
+    padding: 30px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.login-form { padding: 50px; }
+
+.btn-login {
+    background: #3c8dbc;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* ESTILOS DASHBOARD (LO QUE YA TENÍAS) */
+.sidebar { width: 250px; background: #222d32; color: #b8c7ce; height: 100vh; transition: 0.3s; }
+.sidebar.collapsed { width: 0; overflow: hidden; }
+.user-panel { background: #1a2226; padding: 15px; display: flex; align-items: center; }
+.user-img { font-size: 30px; margin-right: 10px; }
+.menu-title { padding: 10px 15px; font-size: 12px; color: #4b646f; }
+.nav-link { padding: 12px 15px; cursor: pointer; display: flex; align-items: center; }
+.nav-link:hover, .nav-link.active { background: #1e282c; color: #fff; border-left: 3px solid #605ca8; }
+.nav-link i { margin-right: 10px; width: 20px; }
+
+.main-container { flex: 1; display: flex; flex-direction: column; }
+.top-bar { height: 50px; background: #605ca8; color: white; display: flex; align-items: center; padding: 0 15px; }
+.content-area { padding: 20px; background: #ecf0f5; flex: 1; }
+.dashboard-grid { display: grid; grid-template-columns: 350px 1fr; gap: 20px; }
+
+.card { background: white; border-top: 3px solid #d2d6de; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.card-header { font-size: 18px; margin-bottom: 15px; border-bottom: 1px solid #f4f4f4; padding-bottom: 5px; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+.form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ccc; }
+
+.btn-registrar { background: #3c8dbc; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 10px; background: #f9f9f9; }
+td { padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+.status-badge { background: #00a65a; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
